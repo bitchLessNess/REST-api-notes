@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>My First Backedn File</title>
+
+</head>
+
+<body>
+    <h1>Hey this is My First Own Backend File ;)</h1>
+    <h2>GET :</h2>
+    <div class="content">
+        <div class="get">
+            <p>
+                This webpage is shown to you through the GET method, to send response to the server. <br>
+                This is the how basic html page is send to the server through the get method. <br>
+                <br>
+            <ul>
+                <li>
+                    <b>app.get("/", (req, <u>res</u>, next)=>{
+                        <br>
+
+                        res.sendFile(path.join(__dirname, "index.html"));
+                        <br>
+                        })</b>
+                </li>
+            </ul>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="post">
+        <p>
+            <b>Now going with the POST method</b>
+        <h2 style="color : red">POST :</h2>
+
+        <div class="content">
+            <p>The Route</p>
+            <ul>
+                <b>
+                    <li>router.route("./userz").post(createUser)</li>
+                </b>
+                <i><p style="color: rgb(0, 238, 255);">The middleware controller Function (createUser)</p></i>
+                <li>const <span style="color: rgb(0, 238, 255);">createUser</span> = async(req,res,next) => { <br>
+                    &ensp; const user = await User.create(req.body);
+                    <br>
+                    &ensp; res.status(201).json({ <br>
+                    &ensp; success: true, <br>
+                    &ensp;data : user, <br>
+                    });
+
+
+
+                    <br> }
+                </li>
+
+                <i><p style="color: rgb(0, 238, 255);">Another way to make a POST method is: </p></i>
+                <li>router("./userz", async(req,res,next)=>{ <br>
+                    &ensp; const user = await User.create(req.body);
+                    <br>
+                    &ensp; res.status(201).json({ <br>
+                    &ensp; success: true, <br>
+                    &ensp;data : user, <br>
+                    });
+
+                    })
+                </li>
+            </ul>
+        </div>
+
+
+        </p>
+    </div>
+
+    <div class="put">
+        <h2>PUT:</h2>
+        <p>Now going wiht the put method -></p>
+
+        <div class="content">
+            <ul style="color: greenyellow;">
+                <p>Routes</p>
+                <li>router.route("/:id").put(updateUser)</li>
+                <i><p style="color: rgb(0, 238, 255);"> The middleware controller Function (updateUser)</p></i>
+                <li>const updateUser = async(req,res)=>{<br>
+                    &ensp;const user = await User.findByIdAndUpdate( <br>
+                    &ensp;req.param.id,
+                    &ensp;req.body,
+                    &ensp;{new : true, runValidator :true}
+                    <br>
+                    &ensp; &ensp;); <br>
+
+                    &ensp;if(!user){ <br>
+                    &ensp; res.status(404).json({success : false, message: "user not found"}) &ensp;}
+                    <br>
+                    &ensp;res.status(202).json({
+                    &ensp;&ensp;success: true,
+                   &ensp;&ensp; data: user})
+
+                    <br> }
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+
+    <div class="delete">
+        <h2>DELETE:</h2>
+        <p>Now we'll study the delete method -></p>
+
+        <div class="content">
+            
+        </div>
+    </div>
+</body>
+
+</html>
