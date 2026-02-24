@@ -44,7 +44,9 @@
                 <b>
                     <li>router.route("./userz").post(createUser)</li>
                 </b>
-                <i><p style="color: rgb(0, 238, 255);">The middleware controller Function (createUser)</p></i>
+                <i>
+                    <p style="color: rgb(0, 238, 255);">The middleware controller Function (createUser)</p>
+                </i>
                 <li>const <span style="color: rgb(0, 238, 255);">createUser</span> = async(req,res,next) => { <br>
                     &ensp; const user = await User.create(req.body);
                     <br>
@@ -58,7 +60,9 @@
                     <br> }
                 </li>
 
-                <i><p style="color: rgb(0, 238, 255);">Another way to make a POST method is: </p></i>
+                <i>
+                    <p style="color: rgb(0, 238, 255);">Another way to make a POST method is: </p>
+                </i>
                 <li>router("./userz", async(req,res,next)=>{ <br>
                     &ensp; const user = await User.create(req.body);
                     <br>
@@ -84,7 +88,9 @@
             <ul style="color: greenyellow;">
                 <p>Routes</p>
                 <li>router.route("/:id").put(updateUser)</li>
-                <i><p style="color: rgb(0, 238, 255);"> The middleware controller Function (updateUser)</p></i>
+                <i>
+                    <p style="color: rgb(0, 238, 255);"> The middleware controller Function (updateUser)</p>
+                </i>
                 <li>const updateUser = async(req,res)=>{<br>
                     &ensp;const user = await User.findByIdAndUpdate( <br>
                     &ensp;req.param.id,
@@ -98,21 +104,37 @@
                     <br>
                     &ensp;res.status(202).json({
                     &ensp;&ensp;success: true,
-                   &ensp;&ensp; data: user})
+                    &ensp;&ensp; data: user})
 
                     <br> }
                 </li>
             </ul>
         </div>
     </div>
-    
+
 
     <div class="delete">
         <h2>DELETE:</h2>
         <p>Now we'll study the delete method -></p>
 
-        <div class="content">
-            
+
+        <div class="content" style="color : yellow">
+            <ul>
+                <li>const deleteUser = asyncHandler( async(req, res)=>{ <br>
+                    &ensp; const user = await User.findByIdAndDelete(req.params.id); <br>
+                    <br>
+                    &ensp; if(!user){ <br>
+                    &ensp;&ensp; return res.status(404).json({ <br>
+                    &ensp;&ensp; message:"USer Not found" <br>
+                    &ensp; }) <br>
+                    &ensp; } <br>
+                    &ensp; res.json({ <br>
+                    &ensp;&ensp; success: true, <br>
+                    &ensp;&ensp;message: "user deleted" <br>
+                    &ensp; }) <br>
+                    &ensp;})
+                </li>
+            </ul>
         </div>
     </div>
 </body>

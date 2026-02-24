@@ -12,7 +12,9 @@
 .put{
     color: darkgreen;
 }
-
+.delete{
+    color: rgb(54, 54, 0);
+}
 .content{
     background-color: black;
     border-radius: 1rem;
